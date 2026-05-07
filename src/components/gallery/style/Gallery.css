@@ -1,56 +1,207 @@
+.fav-bar {
+    margin: 0.5rem 0 1.25rem;
+}
+
+.fav-bar button {
+    border: 1px solid #eef2ff;
+    background-color: #eef2ff;
+    color: #4f39f6;
+    font-weight: 500;
+    padding: 0.6rem 1.3rem;
+    border-radius: 10px;
+}
+
+.fav-bar button:hover {
+    background-color: #e0e7ff;
+}
+
 .gallery-card {
-    background-color: grey;
-    padding: 0.5rem;
+    position: relative;
+    background-color: white;
     cursor: pointer;
+    border-radius: 15px;
+    box-shadow: 0 2px 2px rgba(136, 136, 136, 0.334);
+    transition-property: transform, box-shadow;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 2px 20px rgba(35, 35, 35, 0.321);
+    transition-property: transform, box-shadow;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+.gallery-card button {
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: white;
+    border: 1px solid white;
+    border-radius: 50%;
+    transition-property: transform;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.gallery-card button:hover {
+    transform: scale(1.15);
+    transition-property: transform;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
 }
 
 .gallery-card img {
+    border-top-right-radius: 15px;
+    border-top-left-radius: 15px;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1 / 0.75;
     object-fit: cover;
     object-position: center;
+}
+
+.gallery-card p {
+    padding: 1rem 1.25rem 1.25rem;
+    font-size: 15pt;
+    font-weight: 500;
 }
 
 .gallery-table {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
 }
 
 .quick-view-mode {
+    z-index: 3;
     position: absolute;
     top: 0;
     left: 0;
     background-color: rgba(0, 0, 0, 0.288);
     width: 100%;
-    height: 100vh;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.quick-view-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 32px;
-    height: 32px;
-}
-
 .card-modal {
+    margin: 0 1.75rem;
+    overflow-y: auto;
     position: relative;
-    max-height: 450px;
+    height: 100%;
+    max-height: 300px;
     background-color: white;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    max-width: 900px;
+    border-radius: 15px;
 }
 
 .card-modal img {
-    width: auto;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    max-width: 450px;
     height: 100%;
-    max-height: 450px;
+    max-height: 300px;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
 }
 
-.card-modal div {
-    max-width: 400px;
+.card-modal-content {
+    padding: 2rem;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-modal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.quick-view-close {
+    background-image: url('../../../assets/cancel-icon.svg');
+    background-position: center;
+    background-size: contain;
+    z-index: 4;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #f3f4f6;
+    background-color: #f3f4f6;
+    border-radius: 50%;
+    transition-property: background-color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.quick-view-close:hover {
+    background-color: #e5e7eb;
+}
+
+.card-action-button {
+    background-color: #4f39f6;
+    border: 1px solid #4f39f6;
+    color: white;
+    border-radius: 15px;
+    padding: 0.75rem;
+    transition-property: background-color;
+    transition-duration: 0.15s;
+    transition-timing-function: ease;
+}
+
+.card-action-button:hover {
+    background-color: #432dd7;
+}
+
+@media screen and (max-width: 1280px) {
+    .gallery-table {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .gallery-table {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .gallery-table {
+        grid-template-columns: 1fr
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .card-modal {
+        margin: 0 0;
+        overflow-y: auto;
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        border-radius: 0;
+        max-height: 100%;
+    }
+
+    .card-modal img {
+        max-width: 100%;
+        max-height: 100%;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .card-modal-content {
+        padding: 2rem;
+        margin-top: 0;
+    }
 }

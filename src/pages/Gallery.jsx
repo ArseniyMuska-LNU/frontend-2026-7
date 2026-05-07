@@ -1,4 +1,5 @@
 import '../App.css'
+import '../components/gallery/style/Gallery.css'
 import InventoryGallery from '../components/gallery/InventoryGallery'
 import FavoritesBar from '../components/gallery/FavoritesBar'
 

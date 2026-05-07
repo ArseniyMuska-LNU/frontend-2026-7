@@ -16,19 +16,21 @@ function QuickView({id, image, name, desc, close, isFav}) {
     let actionButton
 
     if (isFav) {
-        actionButton = <button onClick={() => removeFromFav()}>Прибрати</button>
+        actionButton = <button className='card-action-button' onClick={() => removeFromFav()}>Прибрати</button>
     } else {
-        actionButton = <button onClick={() => addToFav()}>В улюблене</button>
+        actionButton = <button className='card-action-button' onClick={() => addToFav()}>В улюблене</button>
     }
 
     return (
         <div className='quick-view-mode'>
             <div className='card-modal'>
-                <button className='quick-view-close' onClick={() => close()}>Х</button>
+                <button className='quick-view-close' onClick={() => close()}></button>
                 <img src={image} alt="Item Photo" />
-                <div>
-                    <h2>{name}</h2>
-                    <p>{desc}</p>
+                <div className='card-modal-content'>
+                    <div className='card-modal-text'>
+                        <h2>{name}</h2>
+                        <p>{desc}</p>
+                    </div>
                     {actionButton}
                 </div>
             </div>

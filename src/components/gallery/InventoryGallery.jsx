@@ -1,4 +1,3 @@
-import './style/Gallery.css'
 import InventoryCard from './InventoryCard'
 import { useInventory } from '../../store/StoreContext'
 
